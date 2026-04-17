@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pisang Berendam</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --banana: #F5C842;
+    --banana-dark: #C9921A;
+    --syrup: #8B3A0F;
+    --cream: #FFF8EC;
+    --leaf: #2D5016;
+    --text: #1A1208;
+    --muted: #6B5530;
+    --white: #FFFDF5;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(255,248,236,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(139,58,15,0.12);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--syrup);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--banana-dark); font-style: italic; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 14px; font-weight: 400; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--syrup); }
+  .nav-cta {
+    background: var(--syrup); color: var(--white);
+    border: none; padding: 10px 24px; border-radius: 100px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #6B2D09; transform: scale(0.98); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,200,66,0.2); border: 1px solid rgba(245,200,66,0.5);
+    padding: 6px 16px; border-radius: 100px;
+    font-size: 12px; font-weight: 500; color: var(--banana-dark);
+    letter-spacing: 1px; text-transform: uppercase;
+    width: fit-content; margin-bottom: 28px;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--banana-dark);
+    animation: blink 1.8s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 80px);
+    line-height: 1.05;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .hero-title .italic { font-style: italic; color: var(--syrup); }
+  .hero-title .accent-line {
+    position: relative; display: inline-block;
+  }
+  .hero-title .accent-line::after {
+    content: '';
+    position: absolute; left: 0; bottom: -4px; right: 0; height: 4px;
+    background: var(--banana);
+    border-radius: 2px;
+  }
+  .hero-subtitle {
+    font-size: 17px; line-height: 1.7; color: var(--muted);
+    max-width: 380px; margin: 28px 0 40px;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 20px; }
+  .btn-primary {
+    background: var(--syrup); color: var(--white);
+    padding: 16px 36px; border-radius: 100px;
+    font-size: 15px; font-weight: 500; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    box-shadow: 0 8px 24px rgba(139,58,15,0.25);
+  }
+  .btn-primary:hover { background: #6B2D09; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(139,58,15,0.3); }
+  .btn-ghost {
+    background: none; border: none; color: var(--muted);
+    font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    font-family: 'DM Sans', sans-serif;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--syrup); }
+  .btn-ghost::after { content: '→'; font-size: 18px; }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 60px;
+    padding-top: 40px; border-top: 1px solid rgba(139,58,15,0.12);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700; color: var(--syrup);
+  }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* ---- HERO RIGHT ---- */
+  .hero-right {
+    background: linear-gradient(160deg, #C9921A 0%, #8B3A0F 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 70%, rgba(245,200,66,0.25) 0%, transparent 60%);
+  }
+  .big-bowl {
+    width: 380px; height: 380px;
+    position: relative; z-index: 2;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+  .bowl-svg { width: 100%; height: 100%; }
+  .texture-dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,248,236,0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .hero-tag {
+    position: absolute; z-index: 3;
+    background: var(--white); border-radius: 16px;
+    padding: 12px 20px; font-size: 13px; font-weight: 500; color: var(--text);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .hero-tag.tag1 { top: 22%; left: -20px; }
+  .hero-tag.tag2 { bottom: 28%; right: -16px; }
+  .hero-tag .tag-icon { font-size: 20px; display: block; margin-bottom: 2px; }
+
+  /* ---- MARQUEE ---- */
+  .marquee-strip {
+    background: var(--banana); padding: 14px 0; overflow: hidden;
+    border-top: 2px solid var(--banana-dark); border-bottom: 2px solid var(--banana-dark);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 18s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700; color: var(--syrup);
+    padding: 0 40px; letter-spacing: 0.5px;
+  }
+  .marquee-item::before { content: '✦'; margin-right: 40px; font-size: 12px; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ---- PRODUCTS ---- */
+  .products { padding: 100px 80px; }
+  .section-label {
+    font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--banana-dark); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 52px); font-weight: 700;
+    line-height: 1.1; color: var(--text); margin-bottom: 60px;
+    max-width: 480px;
+  }
+  .section-title em { font-style: italic; color: var(--syrup); }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+  .product-card {
+    border-radius: 24px; overflow: hidden;
+    position: relative; cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .product-card:hover { transform: scale(0.985); }
+  .product-card.featured { grid-row: 1 / 3; background: var(--syrup); min-height: 520px; }
+  .product-card:not(.featured) { background: var(--text); min-height: 240px; }
+  .product-card:nth-child(3) { background: #3D2008; }
+  .product-card:nth-child(4) { background: var(--leaf); }
+  .product-card:nth-child(5) { background: #5C3D1C; }
+
+  .card-content {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 28px 32px;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+  }
+  .card-tag {
+    font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--banana); margin-bottom: 6px;
+  }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--white); line-height: 1.2;
+  }
+  .card-price { font-size: 15px; color: rgba(255,248,236,0.7); margin-top: 6px; }
+  .card-visual {
+    width: 100%; height: 100%; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 80px; padding-top: 40px;
+  }
+  .card-visual.lg { font-size: 120px; }
+
+  /* ---- WHY ---- */
+  .why {
+    padding: 80px; background: var(--text); color: var(--white);
+    border-radius: 40px; margin: 0 40px 40px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .why-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--banana); margin-bottom: 20px; font-weight: 500; }
+  .why-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 48px); font-weight: 700;
+    line-height: 1.15; margin-bottom: 32px;
+  }
+  .why-title em { font-style: italic; color: var(--banana); }
+  .why-desc { font-size: 16px; line-height: 1.8; color: rgba(255,248,236,0.65); font-weight: 300; }
+  .why-right { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .why-card {
+    background: rgba(255,248,236,0.06); border: 1px solid rgba(255,248,236,0.1);
+    border-radius: 20px; padding: 28px 24px;
+  }
+  .why-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+  .why-card-title { font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+  .why-card-desc { font-size: 13px; line-height: 1.6; color: rgba(255,248,236,0.55); }
+
+  /* ---- TESTIMONIAL ---- */
+  .testimonial-section { padding: 100px 80px; text-align: center; }
+  .testimonial-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 38px); font-weight: 400; font-style: italic;
+    color: var(--text); max-width: 700px; margin: 0 auto 32px; line-height: 1.5;
+  }
+  .testimonial-author { font-size: 14px; color: var(--muted); }
+  .testimonial-author strong { color: var(--syrup); }
+
+  /* ---- CTA ---- */
+  .order-cta {
+    margin: 0 40px 60px; background: var(--banana); border-radius: 40px;
+    padding: 80px; display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 54px); font-weight: 700;
+    line-height: 1.1; color: var(--syrup); margin-bottom: 12px;
+  }
+  .cta-desc { font-size: 16px; color: var(--banana-dark); font-weight: 300; }
+  .cta-action { flex-shrink: 0; }
+  .btn-dark {
+    background: var(--syrup); color: var(--white);
+    padding: 18px 44px; border-radius: 100px;
+    font-size: 16px; font-weight: 500; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+    display: block; margin-bottom: 12px;
+    box-shadow: 0 8px 24px rgba(139,58,15,0.3);
+  }
+  .btn-dark:hover { background: #6B2D09; transform: translateY(-2px); }
+  .cta-note { font-size: 12px; color: var(--banana-dark); text-align: center; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    padding: 40px 80px; display: flex;
+    align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(139,58,15,0.15);
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--syrup); }
+  .footer-logo span { font-style: italic; }
+  .footer-copy { font-size: 13px; color: var(--muted); }
+  .footer-links { display: flex; gap: 24px; list-style: none; }
+  .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--syrup); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Pisang <span>Berendam</span></div>
+  <ul class="nav-links">
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#tentang">Tentang Kami</a></li>
+    <li><a href="#carapesan">Cara Pesan</a></li>
+  </ul>
+  <a href="https://wa.me/6282288352795" target="_blank" class="nav-cta">
+  Pesan Sekarang
+</a>
+</nav>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Khas Pekanbaru, Riau</div>
+    <h1 class="hero-title">
+      Legitnya <span class="italic">Pisang</span><br>
+      <span class="accent-line">Berendam</span><br>
+    </h1>
+    <p class="hero-subtitle">Pisang pilihan yang direndam dalam Fla yang creamy.</p>
+    <div class="hero-actions">
+      <a href="https://api.whatsapp.com/send?phone=6282288352795" target="_blank" class="btn-primary">
+  Pesan Sekarang
+</a>
+     <a href="#produk" class="btn-ghost">Lihat Produk</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">25+</div>
+        <div class="stat-label">Pelanggan setia</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Rating rata-rata</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Varian rasa</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="texture-dots"></div>
+    <div class="hero-tag tag1">
+      <span class="tag-icon">🍌</span>
+      100% Bahan Segar
+    </div>
+    <div class="big-bowl" style="width: 100%; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+  <img src="imagespisang/pisangberendam.jpeg" alt="Pisang Berendam" 
+       style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px;">
+</div>
+</div>
+    </div>
+    <div class="hero-tag tag2">
+      <span class="tag-icon">🍌</span>
+      Pisang Lilin Premium
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">Pisang Berendam Original</span>
+    <span class="marquee-item">Resep Tradisional</span>
+    <span class="marquee-item">Halal & Higienis</span>
+    <span class="marquee-item">Pisang Berendam Original</span>
+    <span class="marquee-item">Tanpa Pengawet</span>
+    <span class="marquee-item">Resep Tradisional</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="produk" class="products">
+ <div class="product-card">
+  <div class="card-visual" 
+  style="aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; background:#f5f5f5; overflow:hidden;">
+    <img src="imagespisang/keju.jpeg" 
+    style="max-width:100%; max-height:100%; object-fit:contain;">
+  </div>
+  <div class="card-content" style="padding:12px;">
+    <div class="card-name" style="font-size:15px;">Keju</div>
+    <div class="card-price" style="font-size:13px;">Rp 15.000</div>
+  </div>
+</div>
+
+  <div class="product-card">
+  <div class="card-visual" 
+  style="aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; background:#f5f5f5; overflow:hidden;">
+    <img src="imagespisang/matcha.jpeg" 
+    style="max-width:100%; max-height:100%; object-fit:contain;">
+  </div>
+  <div class="card-content" style="padding:12px;">
+    <div class="card-name" style="font-size:15px;">Matcha</div>
+    <div class="card-price" style="font-size:13px;">Rp 15.000</div>
+  </div>
+</div>
+
+  <div class="product-card">
+  <div class="card-visual" 
+  style="aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; background:#f5f5f5; overflow:hidden;">
+    <img src="imagespisang/tiramisu.jpeg" 
+    style="max-width:100%; max-height:100%; object-fit:contain;">
+  </div>
+  <div class="card-content" style="padding:12px;">
+    <div class="card-name" style="font-size:15px;">Tiramisu</div>
+    <div class="card-price" style="font-size:13px;">Rp 15.000</div>
+  </div>
+</div>
+
+  <div class="product-card">
+  <div class="card-visual" 
+  style="aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; background:#f5f5f5; overflow:hidden;">
+    <img src="imagespisang/coklat.jpeg" 
+    style="max-width:100%; max-height:100%; object-fit:contain;">
+  </div>
+  <div class="card-content" style="padding:12px;">
+    <div class="card-name" style="font-size:15px;">Coklat</div>
+    <div class="card-price" style="font-size:13px;">Rp 15.000</div>
+  </div>
+</div>
+
+</div>
+
+</div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="tentang" class="why">
+  <div class="why-left">
+    <div class="why-label">Keunggulan Kami</div>
+    <h2 class="why-title">Bukan sekadar <em>pisang</em> biasa</h2>
+    <p class="why-desc">Setiap sajian Pisang Berendam kami dibuat dari pisang Lilin segar pilihan, direndam dalam Fla yang dimasak perlahan.Cita rasa yang kaya dan tekstur yang sempurna adalah standar kami.</p>
+  </div>
+  <div class="why-right">
+    <div class="why-card">
+      <span class="why-icon">🍌</span>
+      <div class="why-card-title">Bahan Segar Harian</div>
+      <div class="why-card-desc">Pisang dipilih setiap pagi dari pasar tradisional lokal.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🔥</span>
+      <div class="why-card-title">Dimasak Perlahan</div>
+      <div class="why-card-desc">Proses slow cook  untuk meresapkan cita rasa yang sempurna.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🚫</span>
+      <div class="why-card-title">Tanpa Pengawet</div>
+      <div class="why-card-desc">Bebas bahan kimia dan pewarna buatan — aman untuk semua usia.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">📦</span>
+      <div class="why-card-title">Siap Dikirim</div>
+      <div class="why-card-desc">Tersedia layanan pesan antar ke seluruh area Pekanbaru.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <p class="testimonial-quote">"Pisang berendam paling enak yang pernah saya coba di Pekanbaru. Fla nya kental, pisangnya lembut, dan rasanya beneran bikin ketagihan!"</p>
+  <div class="testimonial-author"><strong>Azilla</strong> — Salah satu Pelanggan Pisang Berendam</div>
+</section>
+
+<!-- CTA -->
+<section id="carapesan" class="order-cta">
+  <div class="cta-text">
+    <h2 class="cta-title">Siap merasakan<br>kelezatannya?</h2>
+    <p class="cta-desc">Pesan sekarang, diantar dalam 60 menit ke lokasi Anda di Pekanbaru.</p>
+  </div>
+  <div class="cta-action">
+    <a href="https://api.whatsapp.com/send?phone=6282288352795" target="_blank" class="btn-dark">
+  Pesan via WhatsApp
+</a>
+    <div class="cta-note">Buka setiap hari · 08.00 – 21.00 WIB</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+ 
+<footer>
+  <div class="footer-logo">Pisang <span>Berendam</span></div>
+  <ul class="footer-links">
+    <li><a href="https://instagram.com/pisangberendam_official" target="_blank">Instagram</a></li>
+<li><a href="https://wa.me/6282288352795" target="_blank">WhatsApp</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Pisang Berendam. Pekanbaru, Riau.</div>
+</footer>
+
+</body>
+</html>
